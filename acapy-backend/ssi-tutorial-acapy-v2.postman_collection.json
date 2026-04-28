@@ -1,0 +1,281 @@
+{
+  "info": {
+    "_postman_id": "ssi-tutorial-acapy-v2",
+    "name": "SSI Tutorial ACA-Py v2",
+    "description": "Postman collection for SSI Tutorial with separate Issuer and Verifier flows",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "ISSUER_URL",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "VERIFIER_URL",
+      "value": "http://localhost:4002",
+      "type": "string"
+    },
+    {
+      "key": "connectionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "credentialId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "proofRecordId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "ISSUER (Port 4000)",
+      "item": [
+        {
+          "name": "1. Create Invitation",
+          "request": {
+            "method": "POST",
+            "url": "{{ISSUER_URL}}/v2/create-invitation",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"label\": \"Demo Holder\",\n    \"alias\": \"holder\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json && json.invitation) {",
+                  "    pm.collectionVariables.set('connectionId', json.connection_id);",
+                  "    console.log('Connection ID:', json.connection_id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Issue Credential",
+          "request": {
+            "method": "POST",
+            "url": "{{ISSUER_URL}}/v2/issue-credential",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"connectionId\": \"{{connectionId}}\",\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"age\": \"25\",\n    \"department\": \"Computer Science\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Connection Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{ISSUER_URL}}/v2/connections?connectionId={{connectionId}}",
+              "host": ["{{ISSUER_URL}}"],
+              "path": ["v2", "connections"],
+              "query": [
+                {
+                  "key": "connectionId",
+                  "value": "{{connectionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wallet DIDs",
+          "request": {
+            "method": "GET",
+            "url": "{{ISSUER_URL}}/v2/wallet-dids",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Get Credential Definitions",
+          "request": {
+            "method": "GET",
+            "url": "{{ISSUER_URL}}/v2/credential-definitions",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "VERIFIER (Port 4002)",
+      "item": [
+        {
+          "name": "1. Create Invitation",
+          "request": {
+            "method": "POST",
+            "url": "{{VERIFIER_URL}}/v2/create-invitation",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"label\": \"Demo Holder\",\n    \"alias\": \"holder\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Send Proof Request",
+          "request": {
+            "method": "POST",
+            "url": "{{VERIFIER_URL}}/v2/send-proof-request",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"connectionId\": \"{{connectionId}}\",\n    \"proofRequestLabel\": \"Identity Verification\",\n    \"version\": \"1.0.0\",\n    \"requestedAttributes\": {\n        \"name\": {\n            \"name\": \"name\",\n            \"restrictions\": [\n                {\n                    \"schema_name\": \"Identity_Schema\"\n                }\n            ]\n        },\n        \"email\": {\n            \"name\": \"email\",\n            \"restrictions\": [\n                {\n                    \"schema_name\": \"Identity_Schema\"\n                }\n            ]\n        }\n    },\n    \"requestedPredicates\": {\n        \"age\": {\n            \"name\": \"age\",\n            \"p_type\": \">=\",\n            \"p_value\": 18,\n            \"restrictions\": [\n                {\n                    \"schema_name\": \"Identity_Schema\"\n                }\n            ]\n        }\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Get Proof Records",
+          "request": {
+            "method": "GET",
+            "url": "{{VERIFIER_URL}}/v2/proof-records",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "4. Validate Proof",
+          "request": {
+            "method": "POST",
+            "url": "{{VERIFIER_URL}}/v2/validate-proof",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"proofRecordId\": \"{{proofRecordId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Connection Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{VERIFIER_URL}}/v2/connections?connectionId={{connectionId}}",
+              "host": ["{{VERIFIER_URL}}"],
+              "path": ["v2", "connections"],
+              "query": [
+                {
+                  "key": "connectionId",
+                  "value": "{{connectionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SHARED",
+      "item": [
+        {
+          "name": "Find Existing Connection",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{VERIFIER_URL}}/v2/find-existing-connection?label=ISSUER",
+              "host": ["{{VERIFIER_URL}}"],
+              "path": ["v2", "find-existing-connection"],
+              "query": [
+                {
+                  "key": "label",
+                  "value": "ISSUER"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Trust Registry Status",
+          "request": {
+            "method": "GET",
+            "url": "{{VERIFIER_URL}}/v2/trust-registry/status",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trusted DIDs",
+          "request": {
+            "method": "GET",
+            "url": "{{VERIFIER_URL}}/v2/trusted-dids",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
