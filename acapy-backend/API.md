@@ -1,5 +1,11 @@
 # SSI Tutorial API Endpoints
 
+First copy env
+
+```
+cp .env.example .env
+```
+
 ## ACA-Py Startup Commands
 
 ### Start ngrok (for each agent)
