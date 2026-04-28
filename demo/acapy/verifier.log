@@ -1,0 +1,94 @@
+yarn run v1.22.22
+warning ../../../package.json: No license field
+$ npx ts-node server.ts --verifier
+🔗 Initializing persistent ledger-based trust registry...
+📂 Loaded 1 trusted DIDs from persistent file
+Registering schema to the ledger ....
+
+🔍 API Call: POST http://localhost:8021/schemas
+📤 Request Body: {
+  "attributes": [
+    "name",
+    "age",
+    "email",
+    "department",
+    "issuer_did"
+  ],
+  "schema_name": "Identity_Schema",
+  "schema_version": "1.0.1759117193524"
+}
+✅ Loaded 1 trusted DIDs from persistent ledger registry
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"schema_id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759117193524","schema":{"ver":"1.0","id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759117193524","name":"Identity_Schema","vers...
+Schema Id:  A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759117193524
+Registering credential definition to the ledger.... 
+
+🔍 API Call: POST http://localhost:8021/credential-definitions
+📤 Request Body: {
+  "schema_id": "A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759117193524",
+  "tag": "University-Certificate"
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923541:University-Certificate"},"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923541:University-Certificate"}...
+Credential Definition Id:  A2at91G315jZ7WSf2zsHkX:3:CL:2923541:University-Certificate
+Server running on http://localhost:4002
+=== RAW PROOF VERIFICATION ===
+Received proof request: {
+  "name": "Test Request",
+  "version": "1.0"
+}
+Received proof: {
+  "requested_proof": {
+    "revealed_attrs": {
+      "attr_0_name": {
+        "raw": "John Doe",
+        "encoded": "123"
+      },
+      "attr_3_issuer_did": {
+        "raw": "A2at91G315jZ7WSf2zsHkX",
+        "encoded": "456"
+      }
+    }
+  }
+}
+Error calling ACA-Py for verification: TypeError: Cannot read properties of undefined (reading 'ACAPY_ADMIN_URL')
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:794:35
+    at Generator.next (<anonymous>)
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:41:71
+    at new Promise (<anonymous>)
+    at __awaiter (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:37:12)
+    at verifyRawProof (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:767:16)
+    at Layer.handle [as handle_request] (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/layer.js:95:5)
+=== RAW PROOF VERIFICATION ===
+Received proof request: {
+  "name": "Test Request",
+  "version": "1.0"
+}
+Received proof: {
+  "requested_proof": {
+    "revealed_attrs": {
+      "attr_0_name": {
+        "raw": "John Doe",
+        "encoded": "123"
+      },
+      "attr_3_issuer_did": {
+        "raw": "A2at91G315jZ7WSf2zsHkX",
+        "encoded": "456"
+      }
+    }
+  }
+}
+Error calling ACA-Py for verification: TypeError: Cannot read properties of undefined (reading 'ACAPY_ADMIN_URL')
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:794:35
+    at Generator.next (<anonymous>)
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:41:71
+    at new Promise (<anonymous>)
+    at __awaiter (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:37:12)
+    at verifyRawProof (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/controllers/v2/proof.controller.ts:767:16)
+    at Layer.handle [as handle_request] (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/router/layer.js:95:5)

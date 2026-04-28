@@ -1,0 +1,50 @@
+yarn run v1.22.22
+warning ../../../package.json: No license field
+$ npx ts-node server.ts --verifier
+🔗 Initializing persistent ledger-based trust registry...
+📂 Loaded 2 trusted DIDs from persistent file
+Registering schema to the ledger ....
+
+🔍 API Call: POST http://localhost:8021/schemas
+📤 Request Body: {
+  "attributes": [
+    "name",
+    "age",
+    "email",
+    "department",
+    "issuer_did"
+  ],
+  "schema_name": "Identity_Schema",
+  "schema_version": "1.0.1759171378442"
+}
+✅ Loaded 2 trusted DIDs from persistent ledger registry
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"schema_id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759171378442","schema":{"ver":"1.0","id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759171378442","name":"Identity_Schema","vers...
+Schema Id:  A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759171378442
+Registering credential definition to the ledger.... 
+
+🔍 API Call: POST http://localhost:8021/credential-definitions
+📤 Request Body: {
+  "schema_id": "A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759171378442",
+  "tag": "University-Certificate"
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923992:University-Certificate"},"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923992:University-Certificate"}...
+Credential Definition Id:  A2at91G315jZ7WSf2zsHkX:3:CL:2923992:University-Certificate
+Error: listen EADDRINUSE: address already in use :::4002
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/node_modules/express/lib/application.js:635:24)
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/server.ts:45:9
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/server.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 4002
+}
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.

@@ -1,0 +1,75 @@
+yarn run v1.22.22
+warning ../../../package.json: No license field
+$ npx ts-node server.ts --verifier
+🔗 Initializing persistent ledger-based trust registry...
+📂 Loaded 2 trusted DIDs from persistent file
+Registering schema to the ledger ....
+
+🔍 API Call: POST http://localhost:8021/schemas
+📤 Request Body: {
+  "attributes": [
+    "name",
+    "age",
+    "email",
+    "department",
+    "issuer_did"
+  ],
+  "schema_name": "Identity_Schema",
+  "schema_version": "1.0.1759172121530"
+}
+✅ Loaded 2 trusted DIDs from persistent ledger registry
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"schema_id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759172121530","schema":{"ver":"1.0","id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759172121530","name":"Identity_Schema","vers...
+Schema Id:  A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759172121530
+Registering credential definition to the ledger.... 
+
+🔍 API Call: POST http://localhost:8021/credential-definitions
+📤 Request Body: {
+  "schema_id": "A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759172121530",
+  "tag": "University-Certificate"
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923996:University-Certificate"},"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923996:University-Certificate"}...
+Credential Definition Id:  A2at91G315jZ7WSf2zsHkX:3:CL:2923996:University-Certificate
+Server running on http://localhost:4002
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "minecraft-verify",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Minecraft Verification",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"5aeafa00-79a5-4721-9e1e-1d474cc85be0","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"d09a34d8-fe7d-44f0-b978-fe1081736838","label":"Minecraft Verificat...
+credDefId:  A2at91G315jZ7WSf2zsHkX:3:CL:2923996:University-Certificate
+🔐 SSI-Tutorial: Verifying proof from Minecraft user consent flow...
+📋 Source: minecraft_user_consent
+🎮 Player verification: true
+🔗 Calling Acme ACA-Py for cryptographic verification...
+✅ Proof structure validation passed
+🔄 Refreshing trusted DIDs cache from BCovrin ledger...
+🔍 Querying BCovrin ledger for trusted DIDs via ACA-Py...
+🌐 Querying BCovrin ledger via ACA-Py...
+✅ Found 0 unique DIDs on BCovrin ledger
+🔗 Loaded 0 DIDs from BCovrin ledger, 2 from local registry
+✅ Trust registry updated: 2 total DIDs (0 from BCovrin)
+✅ Trust registry validation passed for DID: A2at91G315jZ7WSf2zsHkX
+🎉 Minecraft user consent proof verification successful!

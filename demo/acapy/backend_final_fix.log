@@ -1,0 +1,3380 @@
+yarn run v1.22.22
+$ npx ts-node server.ts  --issuer
+🔗 Initializing persistent ledger-based trust registry...
+📂 Loaded 2 trusted DIDs from persistent file
+Registering schema to the ledger ....
+
+🔍 API Call: POST http://localhost:8021/schemas
+📤 Request Body: {
+  "attributes": [
+    "name",
+    "age",
+    "email",
+    "department",
+    "issuer_did"
+  ],
+  "schema_name": "Identity_Schema",
+  "schema_version": "1.0.1755980442492"
+}
+✅ Loaded 2 trusted DIDs from persistent ledger registry
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"schema_id":"GjTBZTL7svG2A3mJbesQeo:2:Identity_Schema:1.0.1755980442492","schema":{"ver":"1.0","id":"GjTBZTL7svG2A3mJbesQeo:2:Identity_Schema:1.0.1755980442492","name":"Identity_Schema","vers...
+Schema Id:  GjTBZTL7svG2A3mJbesQeo:2:Identity_Schema:1.0.1755980442492
+Registering credential definition to the ledger.... 
+
+🔍 API Call: POST http://localhost:8021/credential-definitions
+📤 Request Body: {
+  "schema_id": "GjTBZTL7svG2A3mJbesQeo:2:Identity_Schema:1.0.1755980442492",
+  "tag": "University-Certificate"
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"credential_definition_id":"GjTBZTL7svG2A3mJbesQeo:3:CL:2897444:University-Certificate"},"credential_definition_id":"GjTBZTL7svG2A3mJbesQeo:3:CL:2897444:University-Certificate"}...
+Credential Definition Id:  GjTBZTL7svG2A3mJbesQeo:3:CL:2897444:University-Certificate
+Error: listen EADDRINUSE: address alread🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "test",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6Wzc0LDExMSwxMDQsMTEwLDMyLDY4LDExMSwxMDFdLCJpdiI6WzEsMiwzLDQsNSw2LDcsOCw5LDEwLDExLDEyXX0="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 112,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6Wzc0LDExMSwxMDQsMTEwLDMyLD...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "test",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6Wzc0LDExMSwxMDQsMTEwLDMyLDY4LDExMSwxMDFdLCJpdiI6WzEsMiwzLDQsNSw2LDcsOCw5LDEwLDExLDEyXX0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Record not found: connection/test.
+❌ Response Error: 400: Record not found: connection/test.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Record not found: connection/test.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Record not found: connection/test.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Record not found: connection/test.
+Error stack: Error: HTTP 400: 400: Record not found: connection/test.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Final System Verification",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Final System Verification",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"c70a4446-7fd5-4b7f-8108-07c2624123af","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"50cf699c-dd94-4968-9c28-986378424239","label":"Final System Verifi...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "c70a4446-7fd5-4b7f-8108-07c2624123af",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEsMiwzLDRdLCJpdiI6WzUsNiw3LDhdfQ=="
+    },
+    {
+      "name": "email",
+      "value": "test@example.com"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+⚠️  Non-encrypted attribute: email
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 60,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEsMiwzLDRdLCJpdiI6WzUsNi...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'test@example.com...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "c70a4446-7fd5-4b7f-8108-07c2624123af",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEsMiwzLDRdLCJpdiI6WzUsNiw3LDhdfQ=="
+      },
+      {
+        "name": "email",
+        "value": "test@example.com"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 403 Connection c70a4446-7fd5-4b7f-8108-07c2624123af not ready
+❌ Response Error: 403: Connection c70a4446-7fd5-4b7f-8108-07c2624123af not ready
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 403: 403: Connection c70a4446-7fd5-4b7f-8108-07c2624123af not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 403: 403: Connection c70a4446-7fd5-4b7f-8108-07c2624123af not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 403: 403: Connection c70a4446-7fd5-4b7f-8108-07c2624123af not ready
+Error stack: Error: HTTP 403: 403: Connection c70a4446-7fd5-4b7f-8108-07c2624123af not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "test",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"f8dfed58-8354-4c0c-9ee8-c2faee46726e","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"9035eb4a-2c82-4289-996d-b258404d0ae9","label":"test","recipientKey...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Encrypted Flow Test",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Encrypted Flow Test",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"c4298fe8-b71b-4ab0-a814-9232d7de049d","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"467bdbcc-5868-4a48-8a86-33339715a245","label":"Encrypted Flow Test...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Encrypted Flow Test",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Encrypted Flow Test",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"3a527d0a-21a2-4b1c-9ecc-b317d389dc0d","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"5575ec6a-51e3-4891-af08-5291ba444cf4","label":"Encrypted Flow Test...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "3a527d0a-21a2-4b1c-9ecc-b317d389dc0d",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzkwLDg3LDUzLDEwNiw5OSwxMTAsMTA4LDExOSwxMDAsNzEsODYsMTA3LDc5LDEwNywxMTIsMTE4LDk3LDcxLDUyLDEwMyw4Miw3MSw1NywxMDgsNzksMTEwLDgyLDEwOCw5OSw1MSw4MSwxMjAsNzcsMTA2LDc3LDYxXSwiaXYiOlsyNDksMTY0LDE4NSwyMzMsMSwxMjUsMTk1LDE0NCwxNTUsNzUsMzQsMjQzXX0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzkwLDg3LDUzLDEwNiw5OSwxMTAsMTA4LDExOSwxMDAsNzEsODYsMTA3LDc5LDEwOSwxMTIsMTE4LDk3LDcxLDUyLDExNyw5MCw3MSw1NywxMDgsODEsNzEsODYsNTIsODksODcsNDksMTE5LDk4LDcxLDg1LDExNyw4OSw1MCw1NywxMTYsNzksMTEwLDgyLDEwOCw5OSw1MSw4MSwxMjAsNzcsMTA2LDc3LDYxXSwiaXYiOlsyNSwxNjMsNTMsMTk5LDMxLDE4Myw0OSwyMTUsMTM2LDksOCw4NV19"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 260,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzkwLDg3LDUzLDEwNiw5OSwxMT...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 320,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzkwLDg3LDUzLDEwNiw5OSwxMT...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "3a527d0a-21a2-4b1c-9ecc-b317d389dc0d",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzkwLDg3LDUzLDEwNiw5OSwxMTAsMTA4LDExOSwxMDAsNzEsODYsMTA3LDc5LDEwNywxMTIsMTE4LDk3LDcxLDUyLDEwMyw4Miw3MSw1NywxMDgsNzksMTEwLDgyLDEwOCw5OSw1MSw4MSwxMjAsNzcsMTA2LDc3LDYxXSwiaXYiOlsyNDksMTY0LDE4NSwyMzMsMSwxMjUsMTk1LDE0NCwxNTUsNzUsMzQsMjQzXX0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzkwLDg3LDUzLDEwNiw5OSwxMTAsMTA4LDExOSwxMDAsNzEsODYsMTA3LDc5LDEwOSwxMTIsMTE4LDk3LDcxLDUyLDExNyw5MCw3MSw1NywxMDgsODEsNzEsODYsNTIsODksODcsNDksMTE5LDk4LDcxLDg1LDExNyw4OSw1MCw1NywxMTYsNzksMTEwLDgyLDEwOCw5OSw1MSw4MSwxMjAsNzcsMTA2LDc3LDYxXSwiaXYiOlsyNSwxNjMsNTMsMTk5LDMxLDE4Myw0OSwyMTUsMTM2LDksOCw4NV19"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 403 Connection 3a527d0a-21a2-4b1c-9ecc-b317d389dc0d not ready
+❌ Response Error: 403: Connection 3a527d0a-21a2-4b1c-9ecc-b317d389dc0d not ready
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 403: 403: Connection 3a527d0a-21a2-4b1c-9ecc-b317d389dc0d not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 403: 403: Connection 3a527d0a-21a2-4b1c-9ecc-b317d389dc0d not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 403: 403: Connection 3a527d0a-21a2-4b1c-9ecc-b317d389dc0d not ready
+Error stack: Error: HTTP 403: 403: Connection 3a527d0a-21a2-4b1c-9ecc-b317d389dc0d not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Final Test",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"7da65398-a98f-472f-887b-5f10c4a2740f","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"d301484d-d052-4822-b7c4-a6991d95c0ee","label":"Final Test","recipi...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Final Test",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"518d0a63-20fd-42a4-b089-34752e4746cf","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"bd7b1766-cf33-40d3-b5a7-316deb3775af","label":"Final Test","recipi...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "518d0a63-20fd-42a4-b089-34752e4746cf",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEsMiwzXSwiaXYiOls0LDUsNl19"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 52,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEsMiwzXSwiaXYiOls0LDUsNl...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "518d0a63-20fd-42a4-b089-34752e4746cf",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEsMiwzXSwiaXYiOls0LDUsNl19"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 403 Connection 518d0a63-20fd-42a4-b089-34752e4746cf not ready
+❌ Response Error: 403: Connection 518d0a63-20fd-42a4-b089-34752e4746cf not ready
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 403: 403: Connection 518d0a63-20fd-42a4-b089-34752e4746cf not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 403: 403: Connection 518d0a63-20fd-42a4-b089-34752e4746cf not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 403: 403: Connection 518d0a63-20fd-42a4-b089-34752e4746cf not ready
+Error stack: Error: HTTP 403: 403: Connection 518d0a63-20fd-42a4-b089-34752e4746cf not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "System Check",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"8ca87d09-a78e-4bfe-9d4e-66faf7318fa0","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"0b3e4b57-4ad2-4d0f-8946-10b151d5e1a7","label":"System Check","reci...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Test Connection",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"fa14fd3d-659f-42e6-a15f-55600670bd3c","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"359a204d-4b0e-449e-a76c-3baff70c6a13","label":"Test Connection","r...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "fa14fd3d-659f-42e6-a15f-55600670bd3c",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEyMywxMjQsMTI1XSwiaXYiOlsxLDIsMyw0LDUsNiw3LDgsOSwxMCwxMSwxMl19"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 88,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEyMywxMjQsMTI1XSwiaXYiOl...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "fa14fd3d-659f-42e6-a15f-55600670bd3c",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEyMywxMjQsMTI1XSwiaXYiOlsxLDIsMyw0LDUsNiw3LDgsOSwxMCwxMSwxMl19"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 403 Connection fa14fd3d-659f-42e6-a15f-55600670bd3c not ready
+❌ Response Error: 403: Connection fa14fd3d-659f-42e6-a15f-55600670bd3c not ready
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 403: 403: Connection fa14fd3d-659f-42e6-a15f-55600670bd3c not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 403: 403: Connection fa14fd3d-659f-42e6-a15f-55600670bd3c not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 403: 403: Connection fa14fd3d-659f-42e6-a15f-55600670bd3c not ready
+Error stack: Error: HTTP 403: 403: Connection fa14fd3d-659f-42e6-a15f-55600670bd3c not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "c6793c4f-70dc-4b00-a317-b34c44f2796d",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIzMCwyMjksMSwxMDUsMTcsMjIwLDEzMiwyMzQsMjMsMjA3LDE5MywyNTQsMjUzLDIwNywwLDk4LDE4MCwxODEsMTM2LDcyLDEyLDAsMzcsMzMsMjYsMTIyXSwiaXYiOlsyNDksMTUzLDIyOSwyNDcsMTA3LDEwNCwxOSwxODAsNDUsNDYsMTE1LDQ3XX0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzQ1LDMxLDEzMSwyMDIsMjEzLDEzOCwxMzMsNiw1OSw2LDEzLDIxOCwyNSw2NCwyMDcsMjAyLDk4LDE2OSwyNSwxODgsMjE1LDE2LDI0Nyw1NSwxNSw1MSwxNzUsMTY1LDEzOCwxMzIsMTMwLDEzNyw3LDQ1LDEwMywyMDEsMjI4LDkzXSwiaXYiOls2LDI0MiwyMCwzNiwxMzIsMTIzLDI0MywxNDksMjMzLDE4OSwxMDksNV19"
+    },
+    {
+      "name": "timestamp",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6Wzc2LDM1LDE0OCwxMzIsNTUsMTc1LDIzMiwxNTksMTk0LDEwNywxMTgsMTA5LDU5LDMyLDM0LDE1OCwyMyw3MywyNDAsMTM1LDEyLDE4OCwxMzIsNjcsMjQzLDEsMTAxLDIyMCwxODYsMjA5LDI1NSwxNjcsMjcsOSw1Niw3OCwyNTQsMTgyLDI0MSwzLDE4MCw1XSwiaXYiOlsxODksMTc5LDI1NCwxMzYsMTExLDY4LDE3MSwxOTksMTM5LDIxOSwxNDYsMTYxXX0="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: timestamp
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 216,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIzMCwyMjksMSwxMDUsMTcsMj...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 268,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzQ1LDMxLDEzMSwyMDIsMjEzLD...'
+  },
+  {
+    name: 'timestamp',
+    encrypted: 'NO',
+    valueLength: 296,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6Wzc2LDM1LDE0OCwxMzIsNTUsMT...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "c6793c4f-70dc-4b00-a317-b34c44f2796d",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIzMCwyMjksMSwxMDUsMTcsMjIwLDEzMiwyMzQsMjMsMjA3LDE5MywyNTQsMjUzLDIwNywwLDk4LDE4MCwxODEsMTM2LDcyLDEyLDAsMzcsMzMsMjYsMTIyXSwiaXYiOlsyNDksMTUzLDIyOSwyNDcsMTA3LDEwNCwxOSwxODAsNDUsNDYsMTE1LDQ3XX0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzQ1LDMxLDEzMSwyMDIsMjEzLDEzOCwxMzMsNiw1OSw2LDEzLDIxOCwyNSw2NCwyMDcsMjAyLDk4LDE2OSwyNSwxODgsMjE1LDE2LDI0Nyw1NSwxNSw1MSwxNzUsMTY1LDEzOCwxMzIsMTMwLDEzNyw3LDQ1LDEwMywyMDEsMjI4LDkzXSwiaXYiOls2LDI0MiwyMCwzNiwxMzIsMTIzLDI0MywxNDksMjMzLDE4OSwxMDksNV19"
+      },
+      {
+        "name": "timestamp",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6Wzc2LDM1LDE0OCwxMzIsNTUsMTc1LDIzMiwxNTksMTk0LDEwNywxMTgsMTA5LDU5LDMyLDM0LDE1OCwyMyw3MywyNDAsMTM1LDEyLDE4OCwxMzIsNjcsMjQzLDEsMTAxLDIyMCwxODYsMjA5LDI1NSwxNjcsMjcsOSw1Niw3OCwyNTQsMTgyLDI0MSwzLDE4MCw1XSwiaXYiOlsxODksMTc5LDI1NCwxMzYsMTExLDY4LDE3MSwxOTksMTM5LDIxOSwxNDYsMTYxXX0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "c6793c4f-70dc-4b00-a317-b34c44f2796d",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEwMyw0NywxOTcsMCwyMjcsMjQzLDIyNCwxOTgsODgsNTQsNzksMTYsMTc2LDYwLDE1NiwxNTEsOTgsMTgsMjEzLDIxOSwxMzEsMjM3LDIxMiw3LDIzNSwxNjddLCJpdiI6WzU0LDIyOCwxOTksMTA0LDI0NSw2NSw1MCwyNyw5OCwyNTUsMTU0LDU2XX0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzgyLDc2LDIwMCwyMzQsODMsMjExLDg5LDE5OSwxMDksNzYsMjEwLDE2NiwxNjksOTgsMjE3LDIzNyw2Myw0NywxODcsMjEwLDIwOCwxODYsMTE2LDAsMTAxLDE3NiwyMzYsMTQzLDE3OSwyNTAsMTc2LDI1MywxNzcsMTA3LDcyLDQsMjM1LDU4XSwiaXYiOls1MCwyMTksMTIzLDQ2LDE5Myw4NCwxNjcsOSwxMDgsMTE3LDI1MCwxMTJdfQ=="
+    },
+    {
+      "name": "timestamp",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE4NCw2OCw5MSwyMjksMTQzLDMyLDMsNTIsMTcxLDI2LDIxMSw3Miw1MSwzMywxMywyMDEsOCw0MCwxMTMsMjI3LDc1LDczLDE1NywyNTMsMjQyLDQ0LDYyLDExMiwxNDIsMzMsMTMzLDIzNCwxNjksMjIzLDExNSwxMDIsNDEsMjA5LDkwLDE1NiwzMCwxNzVdLCJpdiI6Wzk3LDc1LDEzNiwzNyw0OSwyMjEsMTUzLDI1NSw2MCwyMjEsODgsMTcwXX0="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: timestamp
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 216,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEwMyw0NywxOTcsMCwyMjcsMj...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 280,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzgyLDc2LDIwMCwyMzQsODMsMj...'
+  },
+  {
+    name: 'timestamp',
+    encrypted: 'NO',
+    valueLength: 288,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE4NCw2OCw5MSwyMjksMTQzLD...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "c6793c4f-70dc-4b00-a317-b34c44f2796d",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEwMyw0NywxOTcsMCwyMjcsMjQzLDIyNCwxOTgsODgsNTQsNzksMTYsMTc2LDYwLDE1NiwxNTEsOTgsMTgsMjEzLDIxOSwxMzEsMjM3LDIxMiw3LDIzNSwxNjddLCJpdiI6WzU0LDIyOCwxOTksMTA0LDI0NSw2NSw1MCwyNyw5OCwyNTUsMTU0LDU2XX0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzgyLDc2LDIwMCwyMzQsODMsMjExLDg5LDE5OSwxMDksNzYsMjEwLDE2NiwxNjksOTgsMjE3LDIzNyw2Myw0NywxODcsMjEwLDIwOCwxODYsMTE2LDAsMTAxLDE3NiwyMzYsMTQzLDE3OSwyNTAsMTc2LDI1MywxNzcsMTA3LDcyLDQsMjM1LDU4XSwiaXYiOls1MCwyMTksMTIzLDQ2LDE5Myw4NCwxNjcsOSwxMDgsMTE3LDI1MCwxMTJdfQ=="
+      },
+      {
+        "name": "timestamp",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE4NCw2OCw5MSwyMjksMTQzLDMyLDMsNTIsMTcxLDI2LDIxMSw3Miw1MSwzMywxMywyMDEsOCw0MCwxMTMsMjI3LDc1LDczLDE1NywyNTMsMjQyLDQ0LDYyLDExMiwxNDIsMzMsMTMzLDIzNCwxNjksMjIzLDExNSwxMDIsNDEsMjA5LDkwLDE1NiwzMCwxNzVdLCJpdiI6Wzk3LDc1LDEzNiwzNyw0OSwyMjEsMTUzLDI1NSw2MCwyMjEsODgsMTcwXX0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "c6793c4f-70dc-4b00-a317-b34c44f2796d",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI4LDIzOSwyNDksMjUyLDYyLDE2MywxNjUsMzgsMjM3LDE5MywzMywxMDEsMTEyLDIxNCwxMTEsMTMsMjE4LDEwOSwyMCw5OSw1MCwxODksMjIxLDU3LDk5LDI0OV0sIml2IjpbOTEsNCwxMTYsMTU5LDE2NCwxODMsMTMzLDMzLDMsODEsMTMsODhdfQ=="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzYsMTA3LDkyLDI1MSwxMywxOSw3NSwyLDE0MSwyNTIsMTY0LDE1NiwxMjAsMTA3LDI0OSwxODAsMTIzLDI0MywyMzksMjQzLDE3OSwxMjgsMTUwLDI1MCwxOTgsMjM0LDMsMjA3LDE5NSwzLDE4Nyw1MSw5Nyw2Nyw1NywxMzgsMjUsMjM5XSwiaXYiOls2Miw0NSw2OSw4LDkzLDE0NCwxMyw0Nyw0MiwxOSw2NCwzN119"
+    },
+    {
+      "name": "timestamp",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIxMywxNzgsMTcxLDE5NCw1MywxNzcsMjUxLDE3LDIwNSw2Miw5OSwxODUsNzcsMjI0LDkxLDEzNywxNzksMTY5LDUyLDI1MCwxMDYsMjE5LDU2LDE3OSwyMzMsMTMzLDE3MSwxNDEsMTc1LDE3OSw1OSw0NCwyMjAsNTUsMjAwLDcsMjI0LDIzNCwxNDcsMjUzLDIwNywxOTFdLCJpdiI6WzEzOSwzNywxNTUsMjAsNTcsMTUzLDMzLDE2MCwxNDgsMTA3LDcxLDEzM119"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: timestamp
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 216,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzI4LDIzOSwyNDksMjUyLDYyLD...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 264,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzYsMTA3LDkyLDI1MSwxMywxOS...'
+  },
+  {
+    name: 'timestamp',
+    encrypted: 'NO',
+    valueLength: 300,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIxMywxNzgsMTcxLDE5NCw1My...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "c6793c4f-70dc-4b00-a317-b34c44f2796d",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI4LDIzOSwyNDksMjUyLDYyLDE2MywxNjUsMzgsMjM3LDE5MywzMywxMDEsMTEyLDIxNCwxMTEsMTMsMjE4LDEwOSwyMCw5OSw1MCwxODksMjIxLDU3LDk5LDI0OV0sIml2IjpbOTEsNCwxMTYsMTU5LDE2NCwxODMsMTMzLDMzLDMsODEsMTMsODhdfQ=="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzYsMTA3LDkyLDI1MSwxMywxOSw3NSwyLDE0MSwyNTIsMTY0LDE1NiwxMjAsMTA3LDI0OSwxODAsMTIzLDI0MywyMzksMjQzLDE3OSwxMjgsMTUwLDI1MCwxOTgsMjM0LDMsMjA3LDE5NSwzLDE4Nyw1MSw5Nyw2Nyw1NywxMzgsMjUsMjM5XSwiaXYiOls2Miw0NSw2OSw4LDkzLDE0NCwxMyw0Nyw0MiwxOSw2NCwzN119"
+      },
+      {
+        "name": "timestamp",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIxMywxNzgsMTcxLDE5NCw1MywxNzcsMjUxLDE3LDIwNSw2Miw5OSwxODUsNzcsMjI0LDkxLDEzNywxNzksMTY5LDUyLDI1MCwxMDYsMjE5LDU2LDE3OSwyMzMsMTMzLDE3MSwxNDEsMTc1LDE3OSw1OSw0NCwyMjAsNTUsMjAwLDcsMjI0LDIzNCwxNDcsMjUzLDIwNywxOTFdLCJpdiI6WzEzOSwzNywxNTUsMjAsNTcsMTUzLDMzLDE2MCwxNDgsMTA3LDcxLDEzM119"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"1145b6b5-1669-4f7e-b615-80c11d1fef84","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"685d2f7d-9b58-4d6f-b942-7166a2ae7e8e","label":"Web Wallet Issuer",...
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"7b3bac91-d6f5-46eb-85a5-fa24e2afef73","label":"Web Wallet Issuer",...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:34.477058Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:34.477058Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:34.477058Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:34.477058Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:34.477058Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:34.477058Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/8c11fae4-a7e0-4ff2-851f-af98ec111d57
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-23T20:29:34.477058Z","updated_at":"2025-08-23T20:29:47.576137Z","connection_id":"8c11fae4-a7e0-4ff2-851f-af98ec111d57","my_did":"WnpbiVK8d28MFHf4aw3afw","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "8c11fae4-a7e0-4ff2-851f-af98ec111d57",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI2LDE1OCw1MCwyMTMsMTYwLDE4MiwyMDQsMjMwLDIzNSwyMDEsMTYyLDIzMiwxMDcsMTk0LDE3MSwyMDQsMjQyLDEzNSwxODQsODQsMjA1LDc0LDEzMSwxMTYsNzMsMTk2XSwiaXYiOlszMyw4MywyMTEsNDMsMTU0LDE1NCwyMjEsMTcwLDIxOSwxOCwxMzgsOTBdfQ=="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIyMCwxNDEsMjUxLDE3LDIzOSwzNCwzNywxMjAsMjIwLDEsMTIxLDEyLDkxLDEzOCw0MSwyMDgsODYsNCwxOTEsMTEsMjQ0LDExNSwxOTEsMTA1LDI0MSwyNTMsMTg1LDEyMiw5NSwxNzAsMjQ4LDc1LDE3MywxNjcsMTc0LDIyOCwxMDMsMTExXSwiaXYiOlsyMDAsMjAyLDc2LDE2OSwxMTQsMTY2LDExNiwxODgsMzMsMjExLDEwNyw0MV19"
+    },
+    {
+      "name": "timestamp",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzExNiwxNTUsMTc2LDE1LDIyMSwxNTcsNDUsMTgwLDExMSwxODksMTU1LDE2NSwxNDgsOSwyMzAsMTU5LDAsMzcsMzMsMjAyLDExNiwyMDgsMTAwLDE5MSwxMDEsMTUzLDg3LDE3OCwxMTYsMTkxLDE1MCwxNjgsMjI3LDIwNCwyMjAsNjQsMjQyLDE1NCwyMSw2NiwxMTgsMTFdLCJpdiI6WzIzNCwyNDEsMTAwLDI1MCwxMDksNzMsMTc0LDIwNSw3MywxMzIsMjUyLDE2NF19"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: timestamp
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 228,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzI2LDE1OCw1MCwyMTMsMTYwLD...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 280,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIyMCwxNDEsMjUxLDE3LDIzOS...'
+  },
+  {
+    name: 'timestamp',
+    encrypted: 'NO',
+    valueLength: 304,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzExNiwxNTUsMTc2LDE1LDIyMS...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "8c11fae4-a7e0-4ff2-851f-af98ec111d57",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI2LDE1OCw1MCwyMTMsMTYwLDE4MiwyMDQsMjMwLDIzNSwyMDEsMTYyLDIzMiwxMDcsMTk0LDE3MSwyMDQsMjQyLDEzNSwxODQsODQsMjA1LDc0LDEzMSwxMTYsNzMsMTk2XSwiaXYiOlszMyw4MywyMTEsNDMsMTU0LDE1NCwyMjEsMTcwLDIxOSwxOCwxMzgsOTBdfQ=="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIyMCwxNDEsMjUxLDE3LDIzOSwzNCwzNywxMjAsMjIwLDEsMTIxLDEyLDkxLDEzOCw0MSwyMDgsODYsNCwxOTEsMTEsMjQ0LDExNSwxOTEsMTA1LDI0MSwyNTMsMTg1LDEyMiw5NSwxNzAsMjQ4LDc1LDE3MywxNjcsMTc0LDIyOCwxMDMsMTExXSwiaXYiOlsyMDAsMjAyLDc2LDE2OSwxMTQsMTY2LDExNiwxODgsMzMsMjExLDEwNyw0MV19"
+      },
+      {
+        "name": "timestamp",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzExNiwxNTUsMTc2LDE1LDIyMSwxNTcsNDUsMTgwLDExMSwxODksMTU1LDE2NSwxNDgsOSwyMzAsMTU5LDAsMzcsMzMsMjAyLDExNiwyMDgsMTAwLDE5MSwxMDEsMTUzLDg3LDE3OCwxMTYsMTkxLDE1MCwxNjgsMjI3LDIwNCwyMjAsNjQsMjQyLDE1NCwyMSw2NiwxMTgsMTFdLCJpdiI6WzIzNCwyNDEsMTAwLDI1MCwxMDksNzMsMTc0LDIwNSw3MywxMzIsMjUyLDE2NF19"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "8c11fae4-a7e0-4ff2-851f-af98ec111d57",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NSwxMDYsMTcwLDE3MywyMjEsMzEsMTg1LDEzLDE4MSwxMzYsMTkxLDE3NiwxODQsMTU3LDExNSw3NCw4NCwxNzEsMjE4LDE2OSwxMTIsMTAwLDE2NywyMjEsMTIyLDEwNV0sIml2IjpbOTAsNSwxNjEsMjM0LDksNTksMywyMDgsMjQxLDIyLDUyLDEyNV19"
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NiwyMjEsMjAyLDM5LDIxOCwyMjEsMTczLDE5NCwxNjcsMTkyLDExLDIzNywxNTYsNSwyNTMsODIsNDUsMTMyLDMxLDQ3LDExOSwxMjcsMTMyLDE3MywzMCw4MCw5MCwzMSwyNDUsMjA4LDkyLDI0NywzOCwxOTIsMjEwLDExNywyMDUsMThdLCJpdiI6WzE4LDE0LDU2LDE3MSw4MiwyMzksMTAwLDMsMjM4LDE5OSwyNTEsMjA3XX0="
+    },
+    {
+      "name": "timestamp",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NSwyNDYsMTIwLDI1MiwxMjIsMTUsMjUwLDI5LDE5OCw3MywyNTEsMjI5LDI3LDUxLDEwMCwxNDYsMTgwLDExMywyMTgsMjEwLDIzMyw5MSwyMjksMjIzLDU1LDEwMCwxNjQsNzYsMzksMTE5LDgsNjQsMTM5LDE0NiwyMywyMjQsMjA3LDIzMywyMDgsNjEsMTA4LDExOV0sIml2IjpbMTk3LDM1LDI1MywyMjYsODEsMTcsMTc2LDk1LDExNCwxMTMsMTA0LDIwMF19"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: timestamp
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 220,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NSwxMDYsMTcwLDE3MywyMj...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 276,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NiwyMjEsMjAyLDM5LDIxOC...'
+  },
+  {
+    name: 'timestamp',
+    encrypted: 'NO',
+    valueLength: 300,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NSwyNDYsMTIwLDI1MiwxMj...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "8c11fae4-a7e0-4ff2-851f-af98ec111d57",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NSwxMDYsMTcwLDE3MywyMjEsMzEsMTg1LDEzLDE4MSwxMzYsMTkxLDE3NiwxODQsMTU3LDExNSw3NCw4NCwxNzEsMjE4LDE2OSwxMTIsMTAwLDE2NywyMjEsMTIyLDEwNV0sIml2IjpbOTAsNSwxNjEsMjM0LDksNTksMywyMDgsMjQxLDIyLDUyLDEyNV19"
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NiwyMjEsMjAyLDM5LDIxOCwyMjEsMTczLDE5NCwxNjcsMTkyLDExLDIzNywxNTYsNSwyNTMsODIsNDUsMTMyLDMxLDQ3LDExOSwxMjcsMTMyLDE3MywzMCw4MCw5MCwzMSwyNDUsMjA4LDkyLDI0NywzOCwxOTIsMjEwLDExNywyMDUsMThdLCJpdiI6WzE4LDE0LDU2LDE3MSw4MiwyMzksMTAwLDMsMjM4LDE5OSwyNTEsMjA3XX0="
+      },
+      {
+        "name": "timestamp",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE3NSwyNDYsMTIwLDI1MiwxMjIsMTUsMjUwLDI5LDE5OCw3MywyNTEsMjI5LDI3LDUxLDEwMCwxNDYsMTgwLDExMywyMTgsMjEwLDIzMyw5MSwyMjksMjIzLDU1LDEwMCwxNjQsNzYsMzksMTE5LDgsNjQsMTM5LDE0NiwyMywyMjQsMjA3LDIzMywyMDgsNjEsMTA4LDExOV0sIml2IjpbMTk3LDM1LDI1MywyMjYsODEsMTcsMTc2LDk1LDExNCwxMTMsMTA0LDIwMF19"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'timestamp', 'name', 'email', 'issuer_did'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Schema Fix Test",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"f5709238-8cdf-4358-817c-101834229947","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"ab1d0b0d-93f9-4518-9657-922aaf529eb4","label":"Schema Fix Test","r...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "f5709238-8cdf-4358-817c-101834229947",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEyMywxMjQsMTI1XSwiaXYiOlsxLDIsMyw0LDUsNiw3LDgsOSwxMCwxMSwxMl19"
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEwMCwxMDEsMTAyXSwiaXYiOlsxMywxNCwxNSwxNiwxNywxOCwxOSwyMCwyMSwyMiwyMywyNF19"
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzUwLDUxXSwiaXYiOlsyNSwyNiwyNywyOCwyOSwzMCwzMSwzMiwzMywzNCwzNSwzNl19"
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEwNSwxMTAsMTE2LDEwMSwxMTQsMTEwLDk3LDExNiwxMDUsMTExLDExMF0sIml2IjpbMzcsMzgsMzksNDAsNDEsNDIsNDMsNDQsNDUsNDYsNDcsNDhdfQ=="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 88,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEyMywxMjQsMTI1XSwiaXYiOl...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 100,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEwMCwxMDEsMTAyXSwiaXYiOl...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 92,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzUwLDUxXSwiaXYiOlsyNSwyNi...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 144,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEwNSwxMTAsMTE2LDEwMSwxMT...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "f5709238-8cdf-4358-817c-101834229947",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEyMywxMjQsMTI1XSwiaXYiOlsxLDIsMyw0LDUsNiw3LDgsOSwxMCwxMSwxMl19"
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEwMCwxMDEsMTAyXSwiaXYiOlsxMywxNCwxNSwxNiwxNywxOCwxOSwyMCwyMSwyMiwyMywyNF19"
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzUwLDUxXSwiaXYiOlsyNSwyNiwyNywyOCwyOSwzMCwzMSwzMiwzMywzNCwzNSwzNl19"
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEwNSwxMTAsMTE2LDEwMSwxMTQsMTEwLDk3LDExNiwxMDUsMTExLDExMF0sIml2IjpbMzcsMzgsMzksNDAsNDEsNDIsNDMsNDQsNDUsNDYsNDcsNDhdfQ=="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 403 Connection f5709238-8cdf-4358-817c-101834229947 not ready
+❌ Response Error: 403: Connection f5709238-8cdf-4358-817c-101834229947 not ready
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 403: 403: Connection f5709238-8cdf-4358-817c-101834229947 not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 403: 403: Connection f5709238-8cdf-4358-817c-101834229947 not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 403: 403: Connection f5709238-8cdf-4358-817c-101834229947 not ready
+Error stack: Error: HTTP 403: 403: Connection f5709238-8cdf-4358-817c-101834229947 not ready
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"ad0a8af0-8bde-45ef-bdfe-eb769d740c99","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"e17f45aa-01d3-41f0-a582-8a373a549b6e","label":"Web Wallet Issuer",...
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"c64c8e3a-5da8-40ea-95df-9667b45d3be9","label":"Web Wallet Issuer",...
+🔍 API Call: GET http://localhost:8021/connections/2a8070fd-3511-4110-b07f-584818702cb7
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:25:20.481291Z","updated_at":"2025-08-24T02:25:20.481291Z","connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/2a8070fd-3511-4110-b07f-584818702cb7
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:25:20.481291Z","updated_at":"2025-08-24T02:25:20.481291Z","connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/2a8070fd-3511-4110-b07f-584818702cb7
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:25:20.481291Z","updated_at":"2025-08-24T02:25:20.481291Z","connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/2a8070fd-3511-4110-b07f-584818702cb7
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:25:20.481291Z","updated_at":"2025-08-24T02:25:20.481291Z","connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/2a8070fd-3511-4110-b07f-584818702cb7
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:25:20.481291Z","updated_at":"2025-08-24T02:25:20.481291Z","connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/2a8070fd-3511-4110-b07f-584818702cb7
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-24T02:25:20.481291Z","updated_at":"2025-08-24T02:25:31.688117Z","connection_id":"2a8070fd-3511-4110-b07f-584818702cb7","my_did":"2Dc8FdBb4Vv55rtKbw3bX8","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "2a8070fd-3511-4110-b07f-584818702cb7",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIyOCwxNDcsMzgsMjM1LDY4LDQ4LDIzOSwxODksMTk0LDIxNiwxMywyMzEsMTM3LDE0OSw0OCwxMTIsMTY2LDk2LDE5MCwyNDUsMTA5LDYsNzIsMjEsMzQsMTE5XSwiaXYiOlsxMTcsMTQwLDE4NCwxODUsMSw1NCwxNzAsMTAxLDE0MCw0LDIyNSw3OV19"
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzYzLDE5MSw3OCw4LDE1OCwxMzcsMjAsMjIwLDg0LDksMTA4LDExMiw2OSw5MSw2MiwyMSw3OCwxNjYsMTg4LDgsMjA4LDE0NSwyMzksMTgzLDgsMjEsNTcsMjEzLDE5NywyNTIsMjM0LDIyNiwxMTMsMjQ2LDM5LDIxNSw0LDY4XSwiaXYiOlsyNTIsMjA1LDIxMSw0MCwxOTgsMTM0LDQ0LDc2LDI1NSw2NiwyMjUsMTddfQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzUsMjcsMTYxLDIxNiwxMjgsMTgzLDE5OCwyOSwyNDEsMTI3LDE1OSw4OCwyMTQsMjI0LDEzMywxOTksMTc3LDMwLDYzLDQxXSwiaXYiOlsxMjAsMTkwLDI0NSwxMDQsNTUsMTEwLDE2MCw0OSw1LDc1LDQ2LDE4Ml19"
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI1Miw1OSwyNDAsMTk5LDIzNCw2OCwxMTUsMTI2LDEyNywxMDYsNDQsNTUsMTg5LDI1MCw3MSwxNDksNzYsMTI3LDE3OCwxMTYsMTY3LDIzMyw4LDI0MSwxLDg3LDExNCwxOTksMzMsMTkyLDIzNCwyMjYsMTEyLDE5XSwiaXYiOls0MCw1MywxMDQsMjQzLDkzLDE0NSwxNTQsMTY0LDM5LDE2OSwxNzAsNzRdfQ=="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 216,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIyOCwxNDcsMzgsMjM1LDY4LD...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 268,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzYzLDE5MSw3OCw4LDE1OCwxMz...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 188,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzUsMjcsMTYxLDIxNiwxMjgsMT...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 260,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzI1Miw1OSwyNDAsMTk5LDIzNC...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "2a8070fd-3511-4110-b07f-584818702cb7",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIyOCwxNDcsMzgsMjM1LDY4LDQ4LDIzOSwxODksMTk0LDIxNiwxMywyMzEsMTM3LDE0OSw0OCwxMTIsMTY2LDk2LDE5MCwyNDUsMTA5LDYsNzIsMjEsMzQsMTE5XSwiaXYiOlsxMTcsMTQwLDE4NCwxODUsMSw1NCwxNzAsMTAxLDE0MCw0LDIyNSw3OV19"
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzYzLDE5MSw3OCw4LDE1OCwxMzcsMjAsMjIwLDg0LDksMTA4LDExMiw2OSw5MSw2MiwyMSw3OCwxNjYsMTg4LDgsMjA4LDE0NSwyMzksMTgzLDgsMjEsNTcsMjEzLDE5NywyNTIsMjM0LDIyNiwxMTMsMjQ2LDM5LDIxNSw0LDY4XSwiaXYiOlsyNTIsMjA1LDIxMSw0MCwxOTgsMTM0LDQ0LDc2LDI1NSw2NiwyMjUsMTddfQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzUsMjcsMTYxLDIxNiwxMjgsMTgzLDE5OCwyOSwyNDEsMTI3LDE1OSw4OCwyMTQsMjI0LDEzMywxOTksMTc3LDMwLDYzLDQxXSwiaXYiOlsxMjAsMTkwLDI0NSwxMDQsNTUsMTEwLDE2MCw0OSw1LDc1LDQ2LDE4Ml19"
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI1Miw1OSwyNDAsMTk5LDIzNCw2OCwxMTUsMTI2LDEyNywxMDYsNDQsNTUsMTg5LDI1MCw3MSwxNDksNzYsMTI3LDE3OCwxMTYsMTY3LDIzMyw4LDI0MSwxLDg3LDExNCwxOTksMzMsMTkyLDIzNCwyMjYsMTEyLDE5XSwiaXYiOls0MCw1MywxMDQsMjQzLDkzLDE0NSwxNTQsMTY0LDM5LDE2OSwxNzAsNzRdfQ=="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:25:54.969530Z","updated_at":"2025-08-24T02:25:54.969530Z","trace":false,"cred_ex_id":"f83f2693-b754-45a6-9f38-ab68aa72dc31","connection_id":"2a8070fd-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "2a8070fd-3511-4110-b07f-584818702cb7"
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+📝 Using legacy attributes (unencrypted)
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 8,
+    valueSample: 'Jhon Doe...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 2,
+    valueSample: '30...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 13,
+    valueSample: 'test@test.com...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'Computer Science...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "2a8070fd-3511-4110-b07f-584818702cb7",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Jhon Doe"
+      },
+      {
+        "name": "age",
+        "value": "30"
+      },
+      {
+        "name": "email",
+        "value": "test@test.com"
+      },
+      {
+        "name": "department",
+        "value": "Computer Science"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:25:55.012145Z","updated_at":"2025-08-24T02:25:55.012145Z","trace":false,"cred_ex_id":"e9a12a46-ff18-4eba-87c9-ba2e85b544f6","connection_id":"2a8070fd-...
+🔍 DEBUG: issueCredential called with body: {}
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "98469b56-4aec-4088-b7de-953bebf2849a",
+  "name": "Test User",
+  "email": "test@example.com",
+  "age": "25",
+  "department": "Testing",
+  "issuer_did": "test_issuer"
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+📝 Using legacy attributes (unencrypted)
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 9,
+    valueSample: 'Test User...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 2,
+    valueSample: '25...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'test@example.com...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'Computer Science...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "98469b56-4aec-4088-b7de-953bebf2849a",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Test User"
+      },
+      {
+        "name": "age",
+        "value": "25"
+      },
+      {
+        "name": "email",
+        "value": "test@example.com"
+      },
+      {
+        "name": "department",
+        "value": "Computer Science"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:31:44.215252Z","updated_at":"2025-08-24T02:31:44.215252Z","trace":false,"cred_ex_id":"71a3360f-aa89-4121-99e4-d6a70aad9c31","connection_id":"98469b56-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "a560907e-06dc-4395-acac-8f813da11709",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3QgZW5jcnlwdGVkIGRhdGEiLCJpdiI6InRlc3QgaXYifQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IjI1IiwiaXYiOiJ0ZXN0IGl2In0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3RAZW1haWwuY29tIiwiaXYiOiJ0ZXN0IGl2In0="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: email
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 76,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3QgZW5jcnlwdGVkIGRhdG...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 52,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IjI1IiwiaXYiOiJ0ZXN0IGl2In...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 68,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3RAZW1haWwuY29tIiwiaX...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "a560907e-06dc-4395-acac-8f813da11709",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3QgZW5jcnlwdGVkIGRhdGEiLCJpdiI6InRlc3QgaXYifQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IjI1IiwiaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3RAZW1haWwuY29tIiwiaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "a560907e-06dc-4395-acac-8f813da11709",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3QgZW5jcnlwdGVkIGRhdGEiLCJpdiI6InRlc3QgaXYifQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IjI1IiwiaXYiOiJ0ZXN0IGl2In0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3RAZW1haWwuY29tIiwiaXYiOiJ0ZXN0IGl2In0="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: email
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 76,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3QgZW5jcnlwdGVkIGRhdG...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 52,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IjI1IiwiaXYiOiJ0ZXN0IGl2In...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 68,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3RAZW1haWwuY29tIiwiaX...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "a560907e-06dc-4395-acac-8f813da11709",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3QgZW5jcnlwdGVkIGRhdGEiLCJpdiI6InRlc3QgaXYifQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IjI1IiwiaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InRlc3RAZW1haWwuY29tIiwiaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 400 Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+❌ Response Error: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+🚨 Network Call Error for POST http://localhost:8021/issue-credential-2.0/send: Error: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🚨 Full Error Details: Error: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error message: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+Error stack: Error: HTTP 400: 400: Preview attributes {'name', 'email', 'issuer_did', 'age'} mismatch corresponding schema attributes {'issuer_did', 'age', 'name', 'email', 'department'}.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "a560907e-06dc-4395-acac-8f813da11709",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCBUZXN0IFVzZXIiLCJpdiI6InRlc3QgaXYifQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCAyNSIsaXYiOiJ0ZXN0IGl2In0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCB0ZXN0QGVtYWlsLmNvbSIsaXYiOiJ0ZXN0IGl2In0="
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCBDb21wdXRlciBTY2llbmNlIiwiaXYiOiJ0ZXN0IGl2In0="
+    },
+    {
+      "name": "issuer_did",
+      "value": "GjTBZTL7svG2A3mJbesQeo"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+⚠️  Non-encrypted attribute: age
+⚠️  Non-encrypted attribute: email
+✅ Valid encrypted attribute: department
+⚠️  Non-encrypted attribute: issuer_did
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 76,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCBUZXN0IFVzZX...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 64,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCAyNSIsaXYiOi...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 80,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCB0ZXN0QGVtYW...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 84,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCBDb21wdXRlci...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "a560907e-06dc-4395-acac-8f813da11709",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCBUZXN0IFVzZXIiLCJpdiI6InRlc3QgaXYifQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCAyNSIsaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCB0ZXN0QGVtYWlsLmNvbSIsaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IkVuY3J5cHRlZCBDb21wdXRlciBTY2llbmNlIiwiaXYiOiJ0ZXN0IGl2In0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:33:13.067745Z","updated_at":"2025-08-24T02:33:13.067745Z","trace":false,"cred_ex_id":"dcad8037-207e-4d91-aeb3-d6ac7aa35b59","connection_id":"a560907e-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "a560907e-06dc-4395-acac-8f813da11709",
+  "name": "Sync Test User",
+  "age": "30",
+  "email": "sync@test.com",
+  "department": "Testing Department"
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+📝 Using legacy attributes (unencrypted)
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 14,
+    valueSample: 'Sync Test User...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 2,
+    valueSample: '30...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 13,
+    valueSample: 'sync@test.com...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'Computer Science...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "a560907e-06dc-4395-acac-8f813da11709",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Sync Test User"
+      },
+      {
+        "name": "age",
+        "value": "30"
+      },
+      {
+        "name": "email",
+        "value": "sync@test.com"
+      },
+      {
+        "name": "department",
+        "value": "Computer Science"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:36:53.241780Z","updated_at":"2025-08-24T02:36:53.241780Z","trace":false,"cred_ex_id":"e9737b6b-c2bb-4832-8686-cefd014dde1d","connection_id":"a560907e-...
+🔍 API Call: GET http://localhost:8021/connections/undefined
+📥 Response Status: 404 Record not found: connection/undefined.
+❌ Response Error: 404: Record not found: connection/undefined.
+🚨 Network Call Error for GET http://localhost:8021/connections/undefined: Error: HTTP 404: 404: Record not found: connection/undefined.
+    at /home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:25:13
+    at Generator.next (<anonymous>)
+    at fulfilled (/home/swap/SSI_Metaverse/ssi-tutorial/demo/acapy/utils/network-call.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "57dab75a-e825-4dcf-a417-7cea4f789140",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "VGVzdCBFbmNyeXB0ZWQgVmFsdWU="
+    },
+    {
+      "name": "email",
+      "value": "VGVzdEBlbWFpbC5jb20="
+    },
+    {
+      "name": "age",
+      "value": "MzA="
+    },
+    {
+      "name": "department",
+      "value": "Q29tcHV0ZXIgU2NpZW5jZQ=="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+⚠️  Non-encrypted attribute: name
+⚠️  Non-encrypted attribute: email
+⚠️  Non-encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 28,
+    valueSample: 'VGVzdCBFbmNyeXB0ZWQgVmFsdWU=...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 20,
+    valueSample: 'VGVzdEBlbWFpbC5jb20=...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 4,
+    valueSample: 'MzA=...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 24,
+    valueSample: 'Q29tcHV0ZXIgU2NpZW5jZQ==...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "57dab75a-e825-4dcf-a417-7cea4f789140",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "VGVzdCBFbmNyeXB0ZWQgVmFsdWU="
+      },
+      {
+        "name": "email",
+        "value": "VGVzdEBlbWFpbC5jb20="
+      },
+      {
+        "name": "age",
+        "value": "MzA="
+      },
+      {
+        "name": "department",
+        "value": "Q29tcHV0ZXIgU2NpZW5jZQ=="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:49:25.529650Z","updated_at":"2025-08-24T02:49:25.529650Z","trace":false,"cred_ex_id":"c11c1284-c107-4c68-be0a-63e0423cbd85","connection_id":"57dab75a-...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"61aba7cd-eb16-44c7-9966-bb0ed322aa25","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"c5b7e382-e3c6-4690-b839-fc30b1b13ffb","label":"Web Wallet Issuer",...
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"5f4c0564-b890-4e1b-8bee-4f9a5487296e","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"f73d4449-43c0-4e01-a949-cfaac1a2b7f5","label":"Web Wallet Issuer",...
+🔍 API Call: GET http://localhost:8021/connections/5f4c0564-b890-4e1b-8bee-4f9a5487296e
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:52:05.859072Z","updated_at":"2025-08-24T02:52:05.859072Z","connection_id":"5f4c0564-b890-4e1b-8bee-4f9a5487296e","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/5f4c0564-b890-4e1b-8bee-4f9a5487296e
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:52:05.859072Z","updated_at":"2025-08-24T02:52:05.859072Z","connection_id":"5f4c0564-b890-4e1b-8bee-4f9a5487296e","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/5f4c0564-b890-4e1b-8bee-4f9a5487296e
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:52:05.859072Z","updated_at":"2025-08-24T02:52:05.859072Z","connection_id":"5f4c0564-b890-4e1b-8bee-4f9a5487296e","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/5f4c0564-b890-4e1b-8bee-4f9a5487296e
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:52:05.859072Z","updated_at":"2025-08-24T02:52:05.859072Z","connection_id":"5f4c0564-b890-4e1b-8bee-4f9a5487296e","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/5f4c0564-b890-4e1b-8bee-4f9a5487296e
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-24T02:52:05.859072Z","updated_at":"2025-08-24T02:52:14.818555Z","connection_id":"5f4c0564-b890-4e1b-8bee-4f9a5487296e","my_did":"M1f3vvRx4MahqKHAabP8kj","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "5f4c0564-b890-4e1b-8bee-4f9a5487296e",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEyNywxODQsMTMwLDEyNiw3NCwyMDcsMjE0LDIxOSwxODIsNTIsMTI4LDM4LDkzLDIzNSwyMjIsMjA0LDE4Miw0NSwyMjksMzMsNTksNTYsODgsODgsMTIsMTkxXSwiaXYiOlsxNDEsMzIsNDUsMjI5LDE4MCw0NCw0Niw3MCwxNDAsMTI0LDE5NCwxMTddfQ=="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI1LDIsNDIsMTQ5LDk4LDE0MiwxODYsMjIyLDIzNCwxNjEsOTQsNSwxNzEsMTAyLDEyNywxOTksMTQ2LDQzLDU4LDM2LDQ0LDgwLDIyNywyMjUsMTE3LDE1MywzMCw0NywxNjgsMTg5LDIzNCwyMyw1NCwxMzcsMTQ5LDcxLDQzLDIwM10sIml2IjpbMjA2LDQ1LDIwNiwyNDcsODAsNDEsMTg1LDE0OSw2OCw3OSwyMzAsMTY3XX0="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE1NywxNjIsMTc0LDEwNywxMTYsMjA2LDIzNCwyMzQsNjgsNSw4OSw5LDM2LDI0NiwxMjQsMjM4LDE4MiwyMTIsMTk5LDQxXSwiaXYiOlsyNTEsNzUsMjQzLDE5NywxNTYsNTUsMTIyLDE2NywyNDcsMjMxLDIxNyw3OV19"
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzYxLDkxLDkwLDEyMiwxNjYsNDMsNjQsMjgsMTIzLDEwMyw3NywyNDAsMTk5LDE3Myw4OCwzMyw3OCwxMzEsMTM5LDE1LDcwLDU2LDE4MywwLDk1LDk1LDcwLDE2LDE3MywyMDUsMzEsNjgsMTgzLDE3NF0sIml2IjpbMjQxLDIyMSw0Miw4MSwxNDksMTI3LDE4NSwxMDksMTU5LDE1Nyw2NSwxMzldfQ=="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 220,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEyNywxODQsMTMwLDEyNiw3NC...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 272,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzI1LDIsNDIsMTQ5LDk4LDE0Mi...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 192,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE1NywxNjIsMTc0LDEwNywxMT...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 252,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzYxLDkxLDkwLDEyMiwxNjYsND...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "5f4c0564-b890-4e1b-8bee-4f9a5487296e",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEyNywxODQsMTMwLDEyNiw3NCwyMDcsMjE0LDIxOSwxODIsNTIsMTI4LDM4LDkzLDIzNSwyMjIsMjA0LDE4Miw0NSwyMjksMzMsNTksNTYsODgsODgsMTIsMTkxXSwiaXYiOlsxNDEsMzIsNDUsMjI5LDE4MCw0NCw0Niw3MCwxNDAsMTI0LDE5NCwxMTddfQ=="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI1LDIsNDIsMTQ5LDk4LDE0MiwxODYsMjIyLDIzNCwxNjEsOTQsNSwxNzEsMTAyLDEyNywxOTksMTQ2LDQzLDU4LDM2LDQ0LDgwLDIyNywyMjUsMTE3LDE1MywzMCw0NywxNjgsMTg5LDIzNCwyMyw1NCwxMzcsMTQ5LDcxLDQzLDIwM10sIml2IjpbMjA2LDQ1LDIwNiwyNDcsODAsNDEsMTg1LDE0OSw2OCw3OSwyMzAsMTY3XX0="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE1NywxNjIsMTc0LDEwNywxMTYsMjA2LDIzNCwyMzQsNjgsNSw4OSw5LDM2LDI0NiwxMjQsMjM4LDE4MiwyMTIsMTk5LDQxXSwiaXYiOlsyNTEsNzUsMjQzLDE5NywxNTYsNTUsMTIyLDE2NywyNDcsMjMxLDIxNyw3OV19"
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzYxLDkxLDkwLDEyMiwxNjYsNDMsNjQsMjgsMTIzLDEwMyw3NywyNDAsMTk5LDE3Myw4OCwzMyw3OCwxMzEsMTM5LDE1LDcwLDU2LDE4MywwLDk1LDk1LDcwLDE2LDE3MywyMDUsMzEsNjgsMTgzLDE3NF0sIml2IjpbMjQxLDIyMSw0Miw4MSwxNDksMTI3LDE4NSwxMDksMTU5LDE1Nyw2NSwxMzldfQ=="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:52:33.375957Z","updated_at":"2025-08-24T02:52:33.375957Z","trace":false,"cred_ex_id":"8468d0d3-3fde-4451-bb55-2ec35e5d3556","connection_id":"5f4c0564-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "5f4c0564-b890-4e1b-8bee-4f9a5487296e"
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+📝 Using legacy attributes (unencrypted)
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 8,
+    valueSample: 'Jhon Doe...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 2,
+    valueSample: '30...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 13,
+    valueSample: 'test@test.com...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'Computer Science...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "5f4c0564-b890-4e1b-8bee-4f9a5487296e",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Jhon Doe"
+      },
+      {
+        "name": "age",
+        "value": "30"
+      },
+      {
+        "name": "email",
+        "value": "test@test.com"
+      },
+      {
+        "name": "department",
+        "value": "Computer Science"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:52:33.417208Z","updated_at":"2025-08-24T02:52:33.417208Z","trace":false,"cred_ex_id":"a71dfa69-749f-44a5-b5c5-14930fb61a68","connection_id":"5f4c0564-...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"cd69fef9-ea51-4dab-aec7-09a65f74d4be","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"8b32b121-2d58-4b14-8f12-9586d73a3873","label":"Web Wallet Issuer",...
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"9e8f8c9e-6306-41f6-b89b-8634d91918ff","label":"Web Wallet Issuer",...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:04.992099Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:04.992099Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:04.992099Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:04.992099Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:04.992099Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:04.992099Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/ed9b055d-127d-4e1f-9e1b-a91f25ce9f09
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-24T02:59:04.992099Z","updated_at":"2025-08-24T02:59:18.368718Z","connection_id":"ed9b055d-127d-4e1f-9e1b-a91f25ce9f09","my_did":"PG5TL5tfdWJZpug63Aj1q6","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "ed9b055d-127d-4e1f-9e1b-a91f25ce9f09",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE1Niw5NywxODAsNSwxOTgsNiwxNDEsMjM4LDQ0LDIwNSwxNCw5MSwxMCwxMzQsMTU2LDIzOSwyMjYsMjE1LDQyLDE2OCwyMjksODIsMTcxLDIzLDIsMjQyXSwiaXYiOlsyNDgsMTEsMTAsNzcsODgsMjMzLDEzOCwxODEsMzIsMTg4LDIyOSwxNDFdfQ=="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIwOSwzOCwxNzIsODcsMjMwLDEyNywyNDEsMTE1LDEwMSwxODEsODQsMjA5LDg5LDEyNiwzMSw3MSwyNDUsMzcsOSwyNDYsOTAsMjEzLDEsNCwxNjEsNzUsNTUsMjI4LDE1LDEyMCw0NCw3OSwxNDMsNzYsMTY4LDIxMSwyMzUsNzBdLCJpdiI6WzExNywxOTcsMTQsMTMyLDkzLDE0OSwyMiwyOSwxNjksMjM5LDE4OSwxMDJdfQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE2Nyw1Miw1MiwyMTYsODYsNjMsMTg3LDUxLDYwLDY3LDE5OCw1MiwyMDEsMjMxLDE1NCwyMjcsMTIzLDE3MSwzMCwyMTFdLCJpdiI6WzIzLDE1MSw5MywxNjUsMjAzLDI0NSwxNzgsMzMsMjQsMCw5NSwxNTFdfQ=="
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEzNCw1NiwxMTksNTgsMTc3LDk4LDkwLDI2LDEyNiwyMDEsMjUwLDI0NCwyMzIsNTAsMTA3LDE3LDUyLDkyLDE0MSwwLDkzLDE2OSwxNTksMTM0LDE3MiwxNDQsNiwxNzgsMTMwLDIzMiwyMTUsNjAsMjIwLDI0OF0sIml2IjpbMTgxLDI0LDE1LDIwMCwxNjksMTUzLDIwOSwzNSwyMzgsMTMzLDEwNCw3MV19"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 216,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE1Niw5NywxODAsNSwxOTgsNi...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 272,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIwOSwzOCwxNzIsODcsMjMwLD...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 188,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzE2Nyw1Miw1MiwyMTYsODYsNj...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 256,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEzNCw1NiwxMTksNTgsMTc3LD...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "ed9b055d-127d-4e1f-9e1b-a91f25ce9f09",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE1Niw5NywxODAsNSwxOTgsNiwxNDEsMjM4LDQ0LDIwNSwxNCw5MSwxMCwxMzQsMTU2LDIzOSwyMjYsMjE1LDQyLDE2OCwyMjksODIsMTcxLDIzLDIsMjQyXSwiaXYiOlsyNDgsMTEsMTAsNzcsODgsMjMzLDEzOCwxODEsMzIsMTg4LDIyOSwxNDFdfQ=="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIwOSwzOCwxNzIsODcsMjMwLDEyNywyNDEsMTE1LDEwMSwxODEsODQsMjA5LDg5LDEyNiwzMSw3MSwyNDUsMzcsOSwyNDYsOTAsMjEzLDEsNCwxNjEsNzUsNTUsMjI4LDE1LDEyMCw0NCw3OSwxNDMsNzYsMTY4LDIxMSwyMzUsNzBdLCJpdiI6WzExNywxOTcsMTQsMTMyLDkzLDE0OSwyMiwyOSwxNjksMjM5LDE4OSwxMDJdfQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzE2Nyw1Miw1MiwyMTYsODYsNjMsMTg3LDUxLDYwLDY3LDE5OCw1MiwyMDEsMjMxLDE1NCwyMjcsMTIzLDE3MSwzMCwyMTFdLCJpdiI6WzIzLDE1MSw5MywxNjUsMjAzLDI0NSwxNzgsMzMsMjQsMCw5NSwxNTFdfQ=="
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEzNCw1NiwxMTksNTgsMTc3LDk4LDkwLDI2LDEyNiwyMDEsMjUwLDI0NCwyMzIsNTAsMTA3LDE3LDUyLDkyLDE0MSwwLDkzLDE2OSwxNTksMTM0LDE3MiwxNDQsNiwxNzgsMTMwLDIzMiwyMTUsNjAsMjIwLDI0OF0sIml2IjpbMTgxLDI0LDE1LDIwMCwxNjksMTUzLDIwOSwzNSwyMzgsMTMzLDEwNCw3MV19"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:59:38.372306Z","updated_at":"2025-08-24T02:59:38.372306Z","trace":false,"cred_ex_id":"8abd5ecf-707f-468c-ab8f-8c7d689c2dea","connection_id":"ed9b055d-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "ed9b055d-127d-4e1f-9e1b-a91f25ce9f09"
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+📝 Using legacy attributes (unencrypted)
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 8,
+    valueSample: 'Jhon Doe...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 2,
+    valueSample: '30...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 13,
+    valueSample: 'test@test.com...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'Computer Science...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "ed9b055d-127d-4e1f-9e1b-a91f25ce9f09",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Jhon Doe"
+      },
+      {
+        "name": "age",
+        "value": "30"
+      },
+      {
+        "name": "email",
+        "value": "test@test.com"
+      },
+      {
+        "name": "department",
+        "value": "Computer Science"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T02:59:38.420970Z","updated_at":"2025-08-24T02:59:38.420970Z","trace":false,"cred_ex_id":"9ea96f4b-dc22-4a6e-92b9-bed95579f557","connection_id":"ed9b055d-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "57dab75a-e825-4dcf-a417-7cea4f789140",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "VGVzdFVzZXI="
+    },
+    {
+      "name": "email",
+      "value": "dGVzdEB0ZXN0LmNvbQ=="
+    },
+    {
+      "name": "age",
+      "value": "MzA="
+    },
+    {
+      "name": "department",
+      "value": "Q29tcHV0ZXIgU2NpZW5jZQ=="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+⚠️  Non-encrypted attribute: name
+⚠️  Non-encrypted attribute: email
+⚠️  Non-encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 12,
+    valueSample: 'VGVzdFVzZXI=...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 20,
+    valueSample: 'dGVzdEB0ZXN0LmNvbQ==...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 4,
+    valueSample: 'MzA=...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 24,
+    valueSample: 'Q29tcHV0ZXIgU2NpZW5jZQ==...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "57dab75a-e825-4dcf-a417-7cea4f789140",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "VGVzdFVzZXI="
+      },
+      {
+        "name": "email",
+        "value": "dGVzdEB0ZXN0LmNvbQ=="
+      },
+      {
+        "name": "age",
+        "value": "MzA="
+      },
+      {
+        "name": "department",
+        "value": "Q29tcHV0ZXIgU2NpZW5jZQ=="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T08:29:03.634685Z","updated_at":"2025-08-24T08:29:03.634685Z","trace":false,"cred_ex_id":"9296bf46-9881-47e7-9b8c-3d47d4e565dd","connection_id":"57dab75a-...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Web Wallet Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Web Wallet Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"bf810744-233c-47ef-bc8f-50822f97aa4d","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"6f6cf6da-f602-48f0-97b4-e40d87ca79a4","label":"Web Wallet Issuer",...
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"9131b3e4-a6c7-4251-9187-3cc5594791ea","label":"Web Wallet Issuer",...
+🔍 API Call: GET http://localhost:8021/connections/9379f790-293c-4ca2-ade4-c2ab370852ba
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T08:52:12.602353Z","updated_at":"2025-08-24T08:52:12.602353Z","connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/9379f790-293c-4ca2-ade4-c2ab370852ba
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T08:52:12.602353Z","updated_at":"2025-08-24T08:52:12.602353Z","connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/9379f790-293c-4ca2-ade4-c2ab370852ba
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T08:52:12.602353Z","updated_at":"2025-08-24T08:52:12.602353Z","connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/9379f790-293c-4ca2-ade4-c2ab370852ba
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T08:52:12.602353Z","updated_at":"2025-08-24T08:52:12.602353Z","connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/9379f790-293c-4ca2-ade4-c2ab370852ba
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"invitation","created_at":"2025-08-24T08:52:12.602353Z","updated_at":"2025-08-24T08:52:12.602353Z","connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","their_role":"invitee","connection_pr...
+🔍 API Call: GET http://localhost:8021/connections/9379f790-293c-4ca2-ade4-c2ab370852ba
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-24T08:52:12.602353Z","updated_at":"2025-08-24T08:52:25.005329Z","connection_id":"9379f790-293c-4ca2-ade4-c2ab370852ba","my_did":"J5FUdGJHmjGa552oeGVmEt","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "9379f790-293c-4ca2-ade4-c2ab370852ba",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIxNCw2OSwxNiw4MiwyMDksMiwxNTgsMTUzLDI0OSw2NCwyMDgsMTc5LDE1MCwxOTgsMTcyLDExNCwyMTcsNDgsMjQyLDIwNSw5Nyw1MiwxMzEsMjE3LDMxLDI4XSwiaXYiOls2MCwzMSwxMTgsMTQ5LDIyMSwxNjEsMzQsNDAsOSwxMjcsMTMwLDcxXX0="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIxMSwyMywxMzUsNzEsNjUsMjQ4LDI1Myw2MiwyMDEsMTE1LDE5NywxODIsNjksMTQxLDYxLDE5NCwyMyw3MywyMDQsMTc0LDExLDIwNSwyNDYsMTU4LDgsNjMsMTMwLDQ4LDUyLDE1OCwxMDksNDIsMTY2LDEyNyw1OCw4OSwxNjYsMTkwXSwiaXYiOls3MSwxNzksMTQ1LDk0LDE0MSwxMjEsMjE0LDIyNyw3OSw2OSwzMiwyMjddfQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEzLDE0MCwxODEsNjMsMzMsMTg3LDIwMCwxNjAsMjMxLDI0NiwxODIsMTgyLDE2MCwyMjYsNTQsMjIxLDg5LDU1LDIwOCw4NV0sIml2IjpbMjEzLDk0LDI4LDE3MiwxMDAsMjEwLDE1MiwxNjQsMjIyLDIwNSw0MywxNTVdfQ=="
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI3LDEwLDEyOSwxMSwxNDUsODQsMTU0LDg1LDE2NywxNzAsMTIwLDQ1LDIwOCwxNzgsMTgsMTg2LDE2NSwxNzgsODgsOTQsMTQ5LDMxLDIzNywyNDgsMjksNzEsNjAsMTQ5LDIyOSw1NCw3NywxMTIsMjI3LDEzMl0sIml2IjpbOTgsMTc2LDcxLDM0LDE5MSwyMTYsMjUwLDU2LDEzLDkyLDM0LDM1XX0="
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: department
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 216,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIxNCw2OSwxNiw4MiwyMDksMi...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 276,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzIxMSwyMywxMzUsNzEsNjUsMj...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 196,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzEzLDE0MCwxODEsNjMsMzMsMT...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 252,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6WzI3LDEwLDEyOSwxMSwxNDUsOD...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "9379f790-293c-4ca2-ade4-c2ab370852ba",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIxNCw2OSwxNiw4MiwyMDksMiwxNTgsMTUzLDI0OSw2NCwyMDgsMTc5LDE1MCwxOTgsMTcyLDExNCwyMTcsNDgsMjQyLDIwNSw5Nyw1MiwxMzEsMjE3LDMxLDI4XSwiaXYiOls2MCwzMSwxMTgsMTQ5LDIyMSwxNjEsMzQsNDAsOSwxMjcsMTMwLDcxXX0="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzIxMSwyMywxMzUsNzEsNjUsMjQ4LDI1Myw2MiwyMDEsMTE1LDE5NywxODIsNjksMTQxLDYxLDE5NCwyMyw3MywyMDQsMTc0LDExLDIwNSwyNDYsMTU4LDgsNjMsMTMwLDQ4LDUyLDE1OCwxMDksNDIsMTY2LDEyNyw1OCw4OSwxNjYsMTkwXSwiaXYiOls3MSwxNzksMTQ1LDk0LDE0MSwxMjEsMjE0LDIyNyw3OSw2OSwzMiwyMjddfQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzEzLDE0MCwxODEsNjMsMzMsMTg3LDIwMCwxNjAsMjMxLDI0NiwxODIsMTgyLDE2MCwyMjYsNTQsMjIxLDg5LDU1LDIwOCw4NV0sIml2IjpbMjEzLDk0LDI4LDE3MiwxMDAsMjEwLDE1MiwxNjQsMjIyLDIwNSw0MywxNTVdfQ=="
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6WzI3LDEwLDEyOSwxMSwxNDUsODQsMTU0LDg1LDE2NywxNzAsMTIwLDQ1LDIwOCwxNzgsMTgsMTg2LDE2NSwxNzgsODgsOTQsMTQ5LDMxLDIzNywyNDgsMjksNzEsNjAsMTQ5LDIyOSw1NCw3NywxMTIsMjI3LDEzMl0sIml2IjpbOTgsMTc2LDcxLDM0LDE5MSwyMTYsMjUwLDU2LDEzLDkyLDM0LDM1XX0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T08:52:41.550531Z","updated_at":"2025-08-24T08:52:41.550531Z","trace":false,"cred_ex_id":"eeb927b8-10ee-4e59-8359-38fea0cdfa13","connection_id":"9379f790-...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "9379f790-293c-4ca2-ade4-c2ab370852ba"
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+📝 Using legacy attributes (unencrypted)
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 8,
+    valueSample: 'Jhon Doe...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 2,
+    valueSample: '30...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 13,
+    valueSample: 'test@test.com...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 16,
+    valueSample: 'Computer Science...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "9379f790-293c-4ca2-ade4-c2ab370852ba",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Jhon Doe"
+      },
+      {
+        "name": "age",
+        "value": "30"
+      },
+      {
+        "name": "email",
+        "value": "test@test.com"
+      },
+      {
+        "name": "department",
+        "value": "Computer Science"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T08:52:41.605201Z","updated_at":"2025-08-24T08:52:41.605201Z","trace":false,"cred_ex_id":"b5c2a466-7cb5-4039-a5d9-a5e29db7f72c","connection_id":"9379f790-...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Test Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Test Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"124f5aff-91f1-4c59-8170-e243bc591b20","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"e6281f47-7f8c-4dcb-95e8-af8e4faf92d3","label":"Test Issuer","recip...
+🔍 API Call: GET http://localhost:8021/connections/124f5aff-91f1-4c59-8170-e243bc591b20
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-24T09:06:02.508771Z","updated_at":"2025-08-24T09:06:11.012546Z","connection_id":"124f5aff-91f1-4c59-8170-e243bc591b20","my_did":"EzpLSuh2SEbXbvZjKBqqGF","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "124f5aff-91f1-4c59-8170-e243bc591b20",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6Ilc2ZDNRV0UwTkdWaE0zWmxWRkJSUjNObGNXOVROVlJaT1ROcmRGRjJWa1JuWWxOSFEyNTVla1JGUm1KQmJYZzVMVlpMWldGVSIsImFpdiI6IkpEaEZRamcxUXpNeE0zRXpUVFY1UkVRd1JETTNWakl5WW1WRFNrdDVZamxQYnpCb2VFTlIifQ=="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IldYcFJRMms0Y1dkeGJtUlVNMnRTYlhVMGVucDBjbUZuT1hGTWJHOVFObWxGZFdKa2NIWXlSRXRNVWxGeFkzVlVXbTk2TkhaWlMzcFBlbVJXVDFOeVdEZEVOa05wTDA4aWVDSiIsImFpdiI6IlZYcEJhRzFUU1RkaFQwNXpVVlp3WmpsNWRqVllWMHBaVDBsaGNsSjFjRWcwT0E9PSJ9"
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IlVsQkdWM2h4VUhsa09USlNhRVp3VkVFaWFpWSIsImFpdiI6IldXSkxkVXBXV2s1aWNXdGhaVGxwZFVSTlRtRkVUVXhWWlVsUFVrTlFaekE5In0="
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IlYzZGxlVko1YmpSeFYzSlNOa0YzTUZkTk4ydGFjR3BVZVVzaWFFUWlhVFpoYWtab2RXUjBVVXhJUldsclRsSmljV3h6U0N0VWJETXdPVEJMUkZjMGFFSTJkakUxWkhKYWJrdFJla0pOVmpoRFJ6VTJObXh6UlVwWWVWYzBja2RVZDJwTFdtbzJiWGRxYWxCbGJVRnpWV3BPTTNGVlJGZFFia3R0Y0VkSU5sazVkRko1UTJSeFNYUmtSamc1VVZKWWNVdE5SM1JPUVZRelNIbzNjbVJOTVhwRkx6RjBXa1JtVlUwMGRUVnVkMHBtV2k5bmVucGlURzF3ZFVweE9rSmpkblJoWlRsd01XMWlhVUl2TUVKbVFYVnhaR1UwYVhkVVJFNTNZMGcyUVRWVVVFVnFObEp6UkU1SGNHTlFhRWRyUWpac2RXTk1RM0JJZFVVMGJEZHdOR0Y0YkZVNU9XTTBXWGxUWVhneE4wSkpiMGhJUmxONGNYbGxZMGhCY0V0T1JXWnJOelEyU1hSTFFWZGhTakFyUlhsRVZYbDNSRlUxUldkWGVrSXhSMGhZTm5GMGRFOTJibE0xUzBodFZsbFZObkp2VFRKdFZYQTBVVzFEVW14WlRYWnlZMjF0TWpaQlZVRXljV0pEWnpaTlpHeGFWbmsxSzBkaVNXUm1aVVJGVG14WVJ6RktOakpRUVZocGRqY3hOV2xNWlhkVmQybDBNVE5pWjNwbVJXNW5aVmN6VjBaamNqSnJZbms5IiwiYWl2IjoiTlZkcFlZMDFSbFZGV1V0T2NsZFlTR1pCTVVkbVYxaDNZbGR2T0V0R2MxUXJOSE09In0="
+    },
+    {
+      "name": "issuer_did",
+      "value": "GjTBZTL7svG2A3mJbesQeo"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+⚠️  Non-encrypted attribute: issuer_did
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 208,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6Ilc2ZDNRV0UwTkdWaE0zWmxWRk...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 236,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IldYcFJRMms0Y1dkeGJtUlVNMn...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 136,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IlVsQkdWM2h4VUhsa09USlNhRV...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 868,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IlYzZGxlVko1YmpSeFYzSlNOa0...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "124f5aff-91f1-4c59-8170-e243bc591b20",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6Ilc2ZDNRV0UwTkdWaE0zWmxWRkJSUjNObGNXOVROVlJaT1ROcmRGRjJWa1JuWWxOSFEyNTVla1JGUm1KQmJYZzVMVlpMWldGVSIsImFpdiI6IkpEaEZRamcxUXpNeE0zRXpUVFY1UkVRd1JETTNWakl5WW1WRFNrdDVZamxQYnpCb2VFTlIifQ=="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IldYcFJRMms0Y1dkeGJtUlVNMnRTYlhVMGVucDBjbUZuT1hGTWJHOVFObWxGZFdKa2NIWXlSRXRNVWxGeFkzVlVXbTk2TkhaWlMzcFBlbVJXVDFOeVdEZEVOa05wTDA4aWVDSiIsImFpdiI6IlZYcEJhRzFUU1RkaFQwNXpVVlp3WmpsNWRqVllWMHBaVDBsaGNsSjFjRWcwT0E9PSJ9"
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IlVsQkdWM2h4VUhsa09USlNhRVp3VkVFaWFpWSIsImFpdiI6IldXSkxkVXBXV2s1aWNXdGhaVGxwZFVSTlRtRkVUVXhWWlVsUFVrTlFaekE5In0="
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IlYzZGxlVko1YmpSeFYzSlNOa0YzTUZkTk4ydGFjR3BVZVVzaWFFUWlhVFpoYWtab2RXUjBVVXhJUldsclRsSmljV3h6U0N0VWJETXdPVEJMUkZjMGFFSTJkakUxWkhKYWJrdFJla0pOVmpoRFJ6VTJObXh6UlVwWWVWYzBja2RVZDJwTFdtbzJiWGRxYWxCbGJVRnpWV3BPTTNGVlJGZFFia3R0Y0VkSU5sazVkRko1UTJSeFNYUmtSamc1VVZKWWNVdE5SM1JPUVZRelNIbzNjbVJOTVhwRkx6RjBXa1JtVlUwMGRUVnVkMHBtV2k5bmVucGlURzF3ZFVweE9rSmpkblJoWlRsd01XMWlhVUl2TUVKbVFYVnhaR1UwYVhkVVJFNTNZMGcyUVRWVVVFVnFObEp6UkU1SGNHTlFhRWRyUWpac2RXTk1RM0JJZFVVMGJEZHdOR0Y0YkZVNU9XTTBXWGxUWVhneE4wSkpiMGhJUmxONGNYbGxZMGhCY0V0T1JXWnJOelEyU1hSTFFWZGhTakFyUlhsRVZYbDNSRlUxUldkWGVrSXhSMGhZTm5GMGRFOTJibE0xUzBodFZsbFZObkp2VFRKdFZYQTBVVzFEVW14WlRYWnlZMjF0TWpaQlZVRXljV0pEWnpaTlpHeGFWbmsxSzBkaVNXUm1aVVJGVG14WVJ6RktOakpRUVZocGRqY3hOV2xNWlhkVmQybDBNVE5pWjNwbVJXNW5aVmN6VjBaamNqSnJZbms5IiwiYWl2IjoiTlZkcFlZMDFSbFZGV1V0T2NsZFlTR1pCTVVkbVYxaDNZbGR2T0V0R2MxUXJOSE09In0="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T09:07:20.821636Z","updated_at":"2025-08-24T09:07:20.821636Z","trace":false,"cred_ex_id":"bdea365a-8030-447f-a04c-194eb0aeca1b","connection_id":"124f5aff-...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Flawless Test",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Flawless Test Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"941e76a7-57c7-47d6-96b5-d1ee7302144e","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"88c18219-4b0c-4eb0-9b34-04bf9c295495","label":"Flawless Test Issue...
+🔍 API Call: GET http://localhost:8021/connections/941e76a7-57c7-47d6-96b5-d1ee7302144e
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"active","created_at":"2025-08-24T09:10:52.523703Z","updated_at":"2025-08-24T09:11:03.663628Z","connection_id":"941e76a7-57c7-47d6-96b5-d1ee7302144e","my_did":"FRt8ikSMzsrX6nWEL3NSmM","their_...
+🔍 DEBUG: issueCredential called with body: {
+  "connectionId": "941e76a7-57c7-47d6-96b5-d1ee7302144e",
+  "encryptedAttributes": [
+    {
+      "name": "name",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IjBMbU9HQmZTdG5GRTd5dUZLQm9SSGF2M01NUFRRN2szWnJsYm9YWVJhZz09IiwiaXYiOiJoQlNHNUVLM2FkeEVqNHZmdEVsd2FRPT0ifQ=="
+    },
+    {
+      "name": "email",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IllvVW9MYklqSmdWZDJUYnBFdWpIRVJBTm5tNVZUZk5NWEU4TkJVU3BVdGptaDNxYmVJbzJxZz09IiwiaXYiOiJjMG5aeUU1ekRwRUR1THV6a3ZtT0R3PT0ifQ=="
+    },
+    {
+      "name": "age",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InpZZmZNd29EOU5hcnhnPT0iLCJpdiI6IjNzNDBwZUt3cmtkSjl1K3FQQlgvQ2c9PSJ9"
+    },
+    {
+      "name": "department",
+      "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IlVtZ2JiQzdpZkRrYXJ6N3Q4d3BvUDlWb0dVdjJGK0xjdUw3azltWm5MUT09IiwiaXYiOiJkQlV0bzNTNm5BNU9lOGFKU3Nvd0hnPT0ifQ=="
+    },
+    {
+      "name": "issuer_did",
+      "value": "GjTBZTL7svG2A3mJbesQeo"
+    }
+  ]
+}
+🔍 Attempting to fetch issuer DID from ACA-Py...
+🔍 API Call: GET http://localhost:8021/wallet/did/public
+📥 Response Status: 200 OK
+✅ Response Success: {"result":{"did":"GjTBZTL7svG2A3mJbesQeo","verkey":"9aKPWHwPh9zSkkE2PvAWRHigz3CtLd4YxBFNGJxMpwcm","posture":"posted","key_type":"ed25519","method":"sov","metadata":{"posted":true,"endpoint":"https://6...
+⚠️  No DIDs found in ACA-Py response, using credential definition fallback
+📄 Using DID from credential definition: GjTBZTL7svG2A3mJbesQeo
+Issuer DID: GjTBZTL7svG2A3mJbesQeo
+🔐 Using encrypted attributes from issuer-side encryption
+✅ Valid encrypted attribute: name
+✅ Valid encrypted attribute: email
+✅ Valid encrypted attribute: age
+✅ Valid encrypted attribute: department
+⚠️  Non-encrypted attribute: issuer_did
+🚀 Issuing credential with attributes: [
+  {
+    name: 'name',
+    encrypted: 'NO',
+    valueLength: 132,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IjBMbU9HQmZTdG5GRTd5dUZLQm...'
+  },
+  {
+    name: 'email',
+    encrypted: 'NO',
+    valueLength: 148,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IllvVW9MYklqSmdWZDJUYnBFdW...'
+  },
+  {
+    name: 'age',
+    encrypted: 'NO',
+    valueLength: 92,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6InpZZmZNd29EOU5hcnhnPT0iLC...'
+  },
+  {
+    name: 'department',
+    encrypted: 'NO',
+    valueLength: 132,
+    valueSample: 'eyJlbmNyeXB0ZWRfZGF0YSI6IlVtZ2JiQzdpZkRrYXJ6N3Q4d3...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  },
+  {
+    name: 'issuer_did',
+    encrypted: 'NO',
+    valueLength: 22,
+    valueSample: 'GjTBZTL7svG2A3mJbesQeo...'
+  }
+]
+🔍 API Call: POST http://localhost:8021/issue-credential-2.0/send
+📤 Request Body: {
+  "connection_id": "941e76a7-57c7-47d6-96b5-d1ee7302144e",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IjBMbU9HQmZTdG5GRTd5dUZLQm9SSGF2M01NUFRRN2szWnJsYm9YWVJhZz09IiwiaXYiOiJoQlNHNUVLM2FkeEVqNHZmdEVsd2FRPT0ifQ=="
+      },
+      {
+        "name": "email",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IllvVW9MYklqSmdWZDJUYnBFdWpIRVJBTm5tNVZUZk5NWEU4TkJVU3BVdGptaDNxYmVJbzJxZz09IiwiaXYiOiJjMG5aeUU1ekRwRUR1THV6a3ZtT0R3PT0ifQ=="
+      },
+      {
+        "name": "age",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6InpZZmZNd29EOU5hcnhnPT0iLCJpdiI6IjNzNDBwZUt3cmtkSjl1K3FQQlgvQ2c9PSJ9"
+      },
+      {
+        "name": "department",
+        "value": "eyJlbmNyeXB0ZWRfZGF0YSI6IlVtZ2JiQzdpZkRrYXJ6N3Q4d3BvUDlWb0dVdjJGK0xjdUw3azltWm5MUT09IiwiaXYiOiJkQlV0bzNTNm5BNU9lOGFKU3Nvd0hnPT0ifQ=="
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      },
+      {
+        "name": "issuer_did",
+        "value": "GjTBZTL7svG2A3mJbesQeo"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "GjTBZTL7svG2A3mJbesQeo:3:CL:2897440:University-Certificate"
+    }
+  }
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"state":"offer-sent","created_at":"2025-08-24T09:11:45.164602Z","updated_at":"2025-08-24T09:11:45.164602Z","trace":false,"cred_ex_id":"de2238df-a64e-454a-8a41-1ae12a341337","connection_id":"941e76a7-...
+creating invitation...
+🔍 API Call: POST http://localhost:8021/connections/create-invitation
+📤 Request Body: {
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Test Issuer",
+  "attachments": [
+    {
+      "id": "attachment-0",
+      "type": "present-proof"
+    }
+  ],
+  "goal": "To issue a graduate credential",
+  "goal_code": "issue-vc",
+  "handshake_protocols": [
+    "https://didcomm.org/didexchange/1.0"
+  ],
+  "metadata": {},
+  "my_label": "Test Issuer",
+  "protocol_version": "1.1",
+  "use_did_method": "did:peer:2",
+  "use_public_did": false
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"connection_id":"7dffdba8-1f04-4543-b11a-4902f59649cd","invitation":{"@type":"https://didcomm.org/connections/1.0/invitation","@id":"c0edd0e1-895a-4dad-94ee-a2989090c914","label":"Test Issuer","recip...

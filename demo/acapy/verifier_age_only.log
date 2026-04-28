@@ -1,0 +1,70 @@
+yarn run v1.22.22
+warning ../../../package.json: No license field
+$ npx ts-node server.ts --verifier
+🔗 Initializing persistent ledger-based trust registry...
+📂 Loaded 1 trusted DIDs from persistent file
+Registering schema to the ledger ....
+
+🔍 API Call: POST http://localhost:8021/schemas
+📤 Request Body: {
+  "attributes": [
+    "name",
+    "age",
+    "email",
+    "department",
+    "issuer_did"
+  ],
+  "schema_name": "Identity_Schema",
+  "schema_version": "1.0.1759154083973"
+}
+✅ Loaded 1 trusted DIDs from persistent ledger registry
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"schema_id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759154083973","schema":{"ver":"1.0","id":"A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759154083973","name":"Identity_Schema","vers...
+Schema Id:  A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759154083973
+Registering credential definition to the ledger.... 
+
+🔍 API Call: POST http://localhost:8021/credential-definitions
+📤 Request Body: {
+  "schema_id": "A2at91G315jZ7WSf2zsHkX:2:Identity_Schema:1.0.1759154083973",
+  "tag": "University-Certificate"
+}
+📥 Response Status: 200 OK
+✅ Response Success: {"sent":{"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923874:University-Certificate"},"credential_definition_id":"A2at91G315jZ7WSf2zsHkX:3:CL:2923874:University-Certificate"}...
+Credential Definition Id:  A2at91G315jZ7WSf2zsHkX:3:CL:2923874:University-Certificate
+Server running on http://localhost:4002
+🔄 Refreshing trusted DIDs cache from BCovrin ledger...
+🔍 Querying BCovrin ledger for trusted DIDs via ACA-Py...
+🌐 Querying BCovrin ledger via ACA-Py...
+✅ Found 0 unique DIDs on BCovrin ledger
+🔗 Loaded 0 DIDs from BCovrin ledger, 1 from local registry
+✅ Trust registry updated: 1 total DIDs (0 from BCovrin)
+=== MINECRAFT PROOF REQUEST ===
+Creating proof request for player: TestPlayerAgeOnly (test-uuid-age-only)
+Found active connection: 40a198bc-fb37-491b-99ce-71a7cb94394f
+Sending proof request to Acme ACA-Py: http://localhost:8041/present-proof-2.0/send-request
+Acme ACA-Py proof request result: {
+  state: 'request-sent',
+  created_at: '2025-09-29T13:56:55.053931Z',
+  updated_at: '2025-09-29T13:56:55.053931Z',
+  trace: false,
+  pres_ex_id: '6079e38d-3bab-4df8-9ef5-b059b3e9847c',
+  connection_id: '40a198bc-fb37-491b-99ce-71a7cb94394f',
+  thread_id: 'ab2d100e-ad81-4bdb-8955-900c91dcad0a',
+  initiator: 'self',
+  role: 'verifier',
+  pres_request: {
+    '@type': 'https://didcomm.org/present-proof/2.0/request-presentation',
+    '@id': 'ab2d100e-ad81-4bdb-8955-900c91dcad0a',
+    comment: 'Minecraft identity verification for TestPlayerAgeOnly',
+    will_confirm: true,
+    formats: [ [Object] ],
+    'request_presentations~attach': [ [Object] ]
+  },
+  by_format: { pres_request: { indy: [Object] } },
+  auto_present: false,
+  auto_remove: false
+}
+✅ Proof request created with pres_ex_id: 6079e38d-3bab-4df8-9ef5-b059b3e9847c
+Killed
+error Command failed with exit code 137.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
